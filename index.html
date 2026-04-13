@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francisco J. López Amaro | Desarrollador Web</title>
+  <meta name="description" content="Portafolio profesional de Francisco Javier López Amaro - Desarrollador web de 16 años con formación técnica." />
+  <meta name="author" content="Francisco Javier López Amaro" />
+  <meta property="og:title" content="Francisco J. López Amaro | Desarrollador Web" />
+  <meta property="og:description" content="Portafolio profesional de desarrollador web" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: hsl(220, 25%, 3%);
+      --bg-card: hsl(220, 22%, 7%);
+      --fg: hsl(210, 20%, 92%);
+      --fg-muted: hsl(215, 12%, 45%);
+      --primary: hsl(160, 100%, 50%);
+      --primary-fg: hsl(220, 25%, 3%);
+      --secondary: hsl(220, 20%, 10%);
+      --accent: hsl(270, 80%, 65%);
+      --border: hsl(220, 16%, 12%);
+      --sidebar-bg: hsl(220, 25%, 5%);
+      --sidebar-border: hsl(220, 16%, 10%);
+      --radius: 0.75rem;
+      --warning: hsl(45, 90%, 55%);
+      --info: hsl(200, 80%, 55%);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--fg); font-family: 'Outfit', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; line-height: 1.1; }
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: hsl(160, 100%, 50%, 0.5); }
+
+    .text-gradient { background: linear-gradient(135deg, hsl(160,100%,50%), hsl(200,100%,60%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .text-gradient-accent { background: linear-gradient(135deg, hsl(270,80%,65%), hsl(320,80%,65%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .glass { background: hsl(220, 22%, 7%, 0.5); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid hsl(220, 16%, 12%, 0.5); }
+    .glass-strong { background: hsl(220, 22%, 7%, 0.8); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border: 1px solid hsl(220, 16%, 12%, 0.6); }
+    .glow-box { box-shadow: 0 0 40px hsl(160, 100%, 50%, 0.12); }
+    .grid-pattern { background-image: linear-gradient(hsl(160,100%,50%,0.03) 1px, transparent 1px), linear-gradient(90deg, hsl(160,100%,50%,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+    .dot-pattern { background-image: radial-gradient(circle, hsl(160,100%,50%,0.07) 1px, transparent 1px); background-size: 24px 24px; }
+
+    /* SIDEBAR */
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column; z-index: 100; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    .sidebar-logo { padding: 1.5rem; border-bottom: 1px solid var(--sidebar-border); }
+    .sidebar-logo a { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
+    .sidebar-logo .icon-box { width: 40px; height: 40px; border-radius: var(--radius); background: hsl(160,100%,50%,0.1); border: 1px solid hsl(160,100%,50%,0.2); display: flex; align-items: center; justify-content: center; color: var(--primary); }
+    .sidebar-logo .name { font-weight: 700; font-size: 0.95rem; }
+    .sidebar-logo .surname { font-size: 0.7rem; color: var(--fg-muted); font-family: 'JetBrains Mono', monospace; }
+    .sidebar-nav { flex: 1; padding: 1rem; display: flex; flex-direction: column; gap: 0.15rem; overflow-y: auto; }
+    .nav-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1rem; border-radius: var(--radius); font-size: 0.8rem; font-weight: 500; font-family: 'Outfit', sans-serif; color: var(--fg-muted); cursor: pointer; position: relative; transition: all 0.25s ease; border: none; background: none; width: 100%; text-align: left; }
+    .nav-link:hover { color: var(--fg); background: hsl(220,20%,10%,0.5); }
+    .nav-link.active { color: var(--primary); background: hsl(160,100%,50%,0.1); }
+    .nav-link.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 20px; border-radius: 2px; background: var(--primary); }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .nav-link .chevron { margin-left: auto; width: 12px; height: 12px; opacity: 0; transition: opacity 0.2s; }
+    .nav-link.active .chevron { opacity: 1; }
+    .nav-divider { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.15em; padding: 0.75rem 1rem 0.25rem; opacity: 0.5; }
+    .sidebar-footer { padding: 1rem; border-top: 1px solid var(--sidebar-border); }
+    .status-dot { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.7rem; color: var(--fg-muted); font-family: 'JetBrains Mono', monospace; }
+    .status-dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: pulse 2s infinite; }
+    .social-links { display: flex; gap: 0.5rem; }
+    .social-link { width: 32px; height: 32px; border-radius: var(--radius); background: hsl(220,20%,10%,0.5); display: flex; align-items: center; justify-content: center; color: var(--fg-muted); transition: all 0.25s; }
+    .social-link:hover { color: var(--primary); background: hsl(160,100%,50%,0.1); }
+    .social-link svg { width: 15px; height: 15px; }
+
+    /* MOBILE */
+    .mobile-header { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 90; height: 56px; padding: 0 1rem; align-items: center; justify-content: space-between; }
+    .mobile-header .logo-sm { display: flex; align-items: center; gap: 0.5rem; color: var(--primary); font-weight: 700; font-size: 0.875rem; }
+    .mobile-header .logo-sm svg { width: 18px; height: 18px; }
+    .hamburger { background: none; border: none; color: var(--fg); cursor: pointer; padding: 4px; }
+    .hamburger svg { width: 22px; height: 22px; }
+    .mobile-overlay { display: none; position: fixed; inset: 0; background: hsl(220,25%,3%,0.8); backdrop-filter: blur(8px); z-index: 95; }
+    .mobile-overlay.open { display: block; }
+
+    /* MAIN */
+    .main { margin-left: 260px; min-height: 100vh; }
+    .page { display: none; min-height: 100vh; padding: 4rem 1.5rem; animation: fadeSlideIn 0.4s ease-out; }
+    .page.active { display: block; }
+    .page-inner { max-width: 900px; margin: 0 auto; }
+
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes barGrow { from { width: 0; } to { width: var(--level); } }
+    @keyframes staggerIn { from { opacity: 0; transform: translateX(-15px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+    /* HOME */
+    .home-bg { position: absolute; inset: 0; }
+    .home-bg .orb1 { position: absolute; top: 30%; left: 20%; width: 500px; height: 500px; border-radius: 50%; background: hsl(160,100%,50%,0.05); filter: blur(150px); }
+    .home-bg .orb2 { position: absolute; bottom: 20%; right: 20%; width: 400px; height: 400px; border-radius: 50%; background: hsl(270,80%,65%,0.05); filter: blur(150px); }
+    .home-content { position: relative; z-index: 1; display: flex; align-items: center; min-height: 100vh; }
+    .badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 999px; background: hsl(160,100%,50%,0.05); border: 1px solid hsl(160,100%,50%,0.2); color: var(--primary); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; margin-bottom: 2rem; }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: pulse 2s infinite; }
+    .home-title { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+    .home-desc { color: var(--fg-muted); font-size: 1.125rem; max-width: 520px; margin-bottom: 1rem; }
+    .home-desc .hl { color: var(--fg); font-weight: 500; }
+    .code-line { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--fg-muted); margin-bottom: 2.5rem; }
+    .code-line .kw { color: var(--primary); }
+    .code-line .str { color: var(--accent); }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 4rem; }
+    .btn-primary { padding: 0.875rem 2rem; border-radius: var(--radius); background: var(--primary); color: var(--primary-fg); font-weight: 600; font-size: 0.875rem; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.25s; }
+    .btn-primary:hover { opacity: 0.9; box-shadow: 0 0 40px hsl(160,100%,50%,0.2); }
+    .btn-primary svg { width: 16px; height: 16px; transition: transform 0.25s; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+    .btn-outline { padding: 0.875rem 2rem; border-radius: var(--radius); background: transparent; color: var(--fg); font-weight: 600; font-size: 0.875rem; border: 1px solid var(--border); cursor: pointer; transition: all 0.25s; }
+    .btn-outline:hover { border-color: hsl(160,100%,50%,0.4); background: hsl(160,100%,50%,0.05); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 550px; }
+    .stat-value { font-size: 1.75rem; font-weight: 700; }
+    .stat-label { font-size: 0.7rem; color: var(--fg-muted); font-family: 'JetBrains Mono', monospace; margin-top: 0.25rem; }
+
+    /* Trusted/Tech Marquee */
+    .tech-marquee { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .tech-marquee-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; }
+    .tech-icons { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .tech-icon { display: flex; align-items: center; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--fg-muted); padding: 0.4rem 0.75rem; border-radius: var(--radius); border: 1px solid hsl(220,16%,12%,0.3); transition: all 0.25s; }
+    .tech-icon:hover { border-color: hsl(160,100%,50%,0.3); color: var(--primary); }
+
+    /* SECTION COMMON */
+    .section-tag { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-top: 0.5rem; margin-bottom: 0.75rem; }
+    .section-subtitle { color: var(--fg-muted); max-width: 520px; }
+    .section-meta { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--fg-muted); margin-top: 0.5rem; }
+    .section-meta span { display: flex; align-items: center; gap: 0.375rem; }
+    .section-meta svg { width: 14px; height: 14px; color: var(--primary); }
+
+    /* ABOUT */
+    .bio-card { border-radius: 1rem; padding: 2rem; margin: 2rem 0; }
+    .bio-card p { color: var(--fg-muted); font-size: 1.05rem; line-height: 1.7; }
+    .bio-card .name-hl { color: var(--fg); font-weight: 500; }
+    .facts-card { border-radius: 1rem; padding: 2rem; margin-bottom: 2rem; }
+    .facts-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+    .fact-item { display: flex; align-items: flex-start; gap: 0.75rem; color: var(--fg-muted); padding: 0.4rem 0; font-size: 0.875rem; animation: staggerIn 0.4s ease-out both; }
+    .fact-item .emoji { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .highlight-card { border-radius: var(--radius); padding: 1.5rem; transition: border-color 0.3s; }
+    .highlight-card:hover { border-color: hsl(160,100%,50%,0.3) !important; }
+    .highlight-icon { width: 40px; height: 40px; border-radius: var(--radius); background: hsl(160,100%,50%,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--primary); transition: background 0.3s; }
+    .highlight-card:hover .highlight-icon { background: hsl(160,100%,50%,0.2); }
+    .highlight-card h3 { font-weight: 600; margin-bottom: 0.375rem; }
+    .highlight-card p { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.5; }
+
+    /* INTERESTS */
+    .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+    .interest-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border-radius: var(--radius); font-size: 0.8rem; color: var(--fg-muted); transition: all 0.25s; }
+    .interest-item:hover { border-color: hsl(160,100%,50%,0.2) !important; color: var(--fg); }
+    .interest-item .emoji { font-size: 1.2rem; }
+
+    /* EDUCATION TIMELINE */
+    .timeline { position: relative; padding-left: 2rem; margin: 2rem 0; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--primary), var(--accent)); border-radius: 1px; }
+    .timeline-item { position: relative; margin-bottom: 2rem; animation: staggerIn 0.4s ease-out both; }
+    .timeline-item::before { content: ''; position: absolute; left: -2rem; top: 0.5rem; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--primary); z-index: 1; }
+    .timeline-item.accent::before { border-color: var(--accent); }
+    .timeline-item.current::before { background: var(--primary); box-shadow: 0 0 12px hsl(160,100%,50%,0.5); }
+    .timeline-date { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--primary); margin-bottom: 0.25rem; }
+    .timeline-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; }
+    .timeline-desc { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.5; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.5rem; }
+    .timeline-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: hsl(160,100%,50%,0.08); color: var(--primary); border: 1px solid hsl(160,100%,50%,0.15); }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .service-card { border-radius: 1rem; padding: 1.75rem; transition: all 0.3s; position: relative; overflow: hidden; }
+    .service-card:hover { border-color: hsl(160,100%,50%,0.3) !important; transform: translateY(-2px); }
+    .service-card .service-number { position: absolute; top: 1rem; right: 1.25rem; font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 700; color: hsl(160,100%,50%,0.06); }
+    .service-icon { width: 44px; height: 44px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--primary); }
+    .service-icon.emerald { background: hsl(160,80%,50%,0.1); }
+    .service-icon.blue { background: hsl(210,80%,55%,0.1); color: hsl(210,80%,55%); }
+    .service-icon.purple { background: hsl(270,80%,65%,0.1); color: var(--accent); }
+    .service-icon.amber { background: hsl(45,90%,55%,0.1); color: hsl(45,90%,55%); }
+    .service-card h3 { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.5; margin-bottom: 1rem; }
+    .service-features { list-style: none; }
+    .service-features li { font-size: 0.75rem; color: var(--fg-muted); padding: 0.2rem 0; display: flex; align-items: center; gap: 0.5rem; }
+    .service-features li::before { content: '✓'; color: var(--primary); font-weight: 700; font-size: 0.65rem; }
+
+    /* EXPERIENCE */
+    .exp-card { border-radius: 1rem; padding: 2rem; margin-bottom: 1rem; transition: border-color 0.3s; }
+    .exp-card:hover { border-color: hsl(160,100%,50%,0.2) !important; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+    .exp-role { font-weight: 600; font-size: 1.05rem; }
+    .exp-company { font-size: 0.85rem; color: var(--primary); }
+    .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--fg-muted); padding: 0.25rem 0.625rem; border-radius: 999px; background: hsl(160,100%,50%,0.05); border: 1px solid hsl(160,100%,50%,0.1); white-space: nowrap; }
+    .exp-desc { font-size: 0.85rem; color: var(--fg-muted); line-height: 1.6; margin-bottom: 0.75rem; }
+    .exp-achievements { list-style: none; margin-bottom: 0.75rem; }
+    .exp-achievements li { font-size: 0.8rem; color: var(--fg-muted); padding: 0.2rem 0; padding-left: 1.25rem; position: relative; }
+    .exp-achievements li::before { content: '▸'; position: absolute; left: 0; color: var(--primary); }
+
+    /* SKILLS */
+    .skills-card { border-radius: 1rem; padding: 2rem; margin-bottom: 1.5rem; }
+    .skill-bar-container { margin-bottom: 1.25rem; }
+    .skill-bar-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .skill-bar-name { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 500; }
+    .skill-bar-pct { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--fg-muted); }
+    .skill-bar-track { height: 10px; border-radius: 5px; background: var(--secondary); overflow: hidden; }
+    .skill-bar-fill { height: 100%; border-radius: 5px; width: 0; animation: barGrow 1s ease-out forwards; animation-delay: var(--delay, 0s); }
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .tool-item { display: flex; align-items: center; gap: 0.625rem; padding: 0.625rem 0.75rem; border-radius: var(--radius); background: hsl(220,20%,10%,0.5); border: 1px solid hsl(220,16%,12%,0.5); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; transition: border-color 0.25s; }
+    .tool-item:hover { border-color: hsl(160,100%,50%,0.2); }
+    .learning-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-radius: var(--radius); background: hsl(220,20%,10%,0.5); border: 1px solid hsl(220,16%,12%,0.5); margin-bottom: 0.75rem; }
+    .learning-name { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .learning-status { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--primary); background: hsl(160,100%,50%,0.1); padding: 0.25rem 0.625rem; border-radius: 999px; }
+    .skills-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    /* Soft Skills */
+    .soft-skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
+    .soft-skill { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1rem; border-radius: var(--radius); transition: border-color 0.25s; }
+    .soft-skill:hover { border-color: hsl(160,100%,50%,0.2) !important; }
+    .soft-skill .emoji { font-size: 1.3rem; }
+    .soft-skill .ss-info h4 { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.125rem; }
+    .soft-skill .ss-info p { font-size: 0.65rem; color: var(--fg-muted); }
+
+    /* PROJECTS */
+    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+    .project-card { border-radius: 1rem; overflow: hidden; transition: all 0.3s; }
+    .project-card:hover { border-color: hsl(160,100%,50%,0.3) !important; transform: translateY(-2px); }
+    .project-header { height: 128px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .project-header svg { width: 40px; height: 40px; color: hsl(210,20%,92%,0.6); position: relative; z-index: 1; }
+    .project-body { padding: 1.5rem; }
+    .project-body h3 { font-weight: 700; font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .project-body p { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.5; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.625rem; border-radius: 0.375rem; background: var(--secondary); color: var(--primary); border: 1px solid hsl(220,16%,12%,0.5); }
+    .project-links { display: flex; gap: 0.75rem; }
+    .project-link { display: flex; align-items: center; gap: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--fg-muted); transition: color 0.25s; }
+    .project-link:hover { color: var(--primary); }
+    .project-link svg { width: 14px; height: 14px; }
+    .other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .project-sm { border-radius: var(--radius); padding: 1.25rem; transition: all 0.3s; }
+    .project-sm:hover { border-color: hsl(160,100%,50%,0.3) !important; transform: translateY(-2px); }
+    .project-sm .icon-top { color: var(--primary); width: 22px; height: 22px; margin-bottom: 0.75rem; }
+    .project-sm h3 { font-weight: 600; margin-bottom: 0.375rem; font-size: 0.95rem; }
+    .project-sm p { font-size: 0.7rem; color: var(--fg-muted); line-height: 1.4; margin-bottom: 0.75rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .project-sm .tags .tag { font-size: 0.6rem; padding: 0.125rem 0.5rem; color: var(--fg-muted); }
+    .github-cta { text-align: center; margin-top: 3rem; }
+    .github-cta a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 500; transition: all 0.25s; }
+    .github-cta a:hover { border-color: hsl(160,100%,50%,0.4); background: hsl(160,100%,50%,0.05); }
+    .github-cta a svg { width: 16px; height: 16px; }
+
+    /* CONTACT */
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 2rem; }
+    .social-card { border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; transition: all 0.3s; }
+    .social-card:hover { border-color: hsl(160,100%,50%,0.3) !important; transform: translateY(-2px); }
+    .social-card svg { width: 22px; height: 22px; color: var(--fg-muted); transition: color 0.25s; }
+    .social-card:hover svg { color: var(--primary); }
+    .social-card span { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--fg-muted); transition: color 0.25s; }
+    .social-card:hover span { color: var(--fg); }
+    .contact-form { border-radius: 1rem; padding: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+    .form-input, .form-textarea { width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius); background: hsl(220,20%,10%,0.5); border: 1px solid var(--border); color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; outline: none; transition: all 0.25s; }
+    .form-input:focus, .form-textarea:focus { border-color: hsl(160,100%,50%,0.5); background: var(--secondary); }
+    .form-textarea { resize: none; }
+    .form-submit { width: 100%; padding: 0.875rem; border-radius: var(--radius); background: var(--primary); color: var(--primary-fg); font-weight: 600; font-size: 0.875rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.25s; margin-top: 1.25rem; }
+    .form-submit:hover { opacity: 0.9; box-shadow: 0 0 40px hsl(160,100%,50%,0.2); }
+    .form-submit svg { width: 16px; height: 16px; }
+    .contact-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 2rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .contact-info span { display: flex; align-items: center; gap: 0.5rem; }
+    .contact-info svg { width: 14px; height: 14px; color: var(--primary); }
+
+    /* FAQ */
+    .faq-item { border-radius: var(--radius); margin-bottom: 0.75rem; overflow: hidden; }
+    .faq-question { width: 100%; background: none; border: none; color: var(--fg); font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 600; padding: 1rem 1.25rem; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.25s; }
+    .faq-question:hover { color: var(--primary); }
+    .faq-question svg { width: 16px; height: 16px; color: var(--fg-muted); transition: transform 0.3s; flex-shrink: 0; }
+    .faq-item.open .faq-question svg { transform: rotate(180deg); color: var(--primary); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+    .faq-answer-inner { padding: 0 1.25rem 1rem; font-size: 0.8rem; color: var(--fg-muted); line-height: 1.6; }
+
+    /* FOOTER */
+    .page-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; }
+    .page-footer p { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--fg-muted); }
+    .page-footer .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+    .page-footer .footer-links a { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--fg-muted); transition: color 0.25s; }
+    .page-footer .footer-links a:hover { color: var(--primary); }
+    .footer-heart { color: hsl(0, 80%, 60%); }
+
+    /* Gradients */
+    .grad-emerald { background: linear-gradient(135deg, hsl(160,60%,50%,0.2), hsl(190,80%,50%,0.2)); }
+    .grad-blue { background: linear-gradient(135deg, hsl(220,80%,60%,0.2), hsl(240,60%,55%,0.2)); }
+    .bar-yellow { background: linear-gradient(90deg, hsl(45,90%,55%), hsl(35,80%,45%)); }
+    .bar-orange { background: linear-gradient(90deg, hsl(25,90%,55%), hsl(0,75%,50%)); }
+    .bar-cyan { background: linear-gradient(90deg, hsl(210,80%,60%), hsl(185,80%,55%)); }
+    .bar-blue { background: linear-gradient(90deg, hsl(220,80%,55%), hsl(225,75%,45%)); }
+    .bar-red { background: linear-gradient(90deg, hsl(0,70%,55%), hsl(25,80%,55%)); }
+    .bar-indigo { background: linear-gradient(90deg, hsl(220,60%,60%), hsl(250,60%,50%)); }
+    .bar-purple { background: linear-gradient(90deg, hsl(250,60%,55%), hsl(280,60%,50%)); }
+    .bar-react { background: linear-gradient(90deg, hsl(185,80%,55%), hsl(210,80%,60%)); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1023px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-header { display: flex; }
+      .main { margin-left: 0; }
+      .page { padding-top: 5rem; }
+      .home-content { padding-top: 4rem; }
+      .home-title { font-size: clamp(2rem, 8vw, 3.5rem); }
+      .skills-bottom { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a onclick="navigate('inicio')">
+        <div class="icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+        </div>
+        <div>
+          <div class="name">Francisco J.</div>
+          <div class="surname">López Amaro</div>
+        </div>
+      </a>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="nav-divider">Principal</div>
+      <button class="nav-link active" data-page="inicio" onclick="navigate('inicio')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Inicio</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="nav-link" data-page="sobre-mi" onclick="navigate('sobre-mi')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Sobre Mí</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="nav-divider">Profesional</div>
+      <button class="nav-link" data-page="experiencia" onclick="navigate('experiencia')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Experiencia</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="nav-link" data-page="habilidades" onclick="navigate('habilidades')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Habilidades</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="nav-link" data-page="servicios" onclick="navigate('servicios')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.41 6.41-2.83 2.83"/><path d="M2 12h4"/><path d="m6.41 17.59-2.83-2.83"/><path d="M12 18v4"/><path d="m17.59 17.59 2.83-2.83"/><path d="M18 12h4"/><path d="m17.59 6.41 2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Servicios</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="nav-link" data-page="proyectos" onclick="navigate('proyectos')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><circle cx="12" cy="13" r="2"/></svg>
+        <span>Proyectos</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="nav-divider">Más</div>
+      <button class="nav-link" data-page="educacion" onclick="navigate('educacion')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>Educación</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="nav-link" data-page="contacto" onclick="navigate('contacto')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>Contacto</span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="status-dot">Disponible para trabajar</div>
+      <div class="social-links">
+        <a href="https://github.com/Franlopezam" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MOBILE HEADER -->
+  <header class="mobile-header glass-strong">
+    <a class="logo-sm" onclick="navigate('inicio')" style="cursor:pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+      <span>FJ López</span>
+    </a>
+    <button class="hamburger" onclick="toggleMobile()">
+      <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </header>
+  <div class="mobile-overlay" id="mobile-overlay" onclick="toggleMobile()"></div>
+
+  <!-- ==================== MAIN ==================== -->
+  <div class="main">
+
+    <!-- ====== INICIO ====== -->
+    <div class="page active" id="page-inicio">
+      <div class="home-bg grid-pattern"><div class="orb1"></div><div class="orb2"></div></div>
+      <div class="home-content">
+        <div class="page-inner">
+          <div class="badge"><span>✨</span><span>Disponible para nuevos proyectos</span><span class="dot"></span></div>
+          <h1 class="home-title">Hola, soy<br><span class="text-gradient">Francisco</span><br><span class="text-gradient-accent">Javier</span></h1>
+          <p class="home-desc">Desarrollador web de <span class="hl">16 años</span> con formación técnica. Creo experiencias digitales modernas, funcionales y con atención al detalle.</p>
+          <div class="code-line"><span class="kw">const</span> stack = [<span class="str">"JavaScript"</span>, <span class="str">"React"</span>, <span class="str">"HTML5"</span>, <span class="str">"C++"</span>, <span class="str">"Java"</span>];</div>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="navigate('proyectos')">Ver Proyectos <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button class="btn-outline" onclick="navigate('contacto')">Contáctame</button>
+            <button class="btn-outline" onclick="navigate('servicios')">Mis Servicios</button>
+          </div>
+          <div class="stats">
+            <div><div class="stat-value text-gradient">5+</div><div class="stat-label">Proyectos</div></div>
+            <div><div class="stat-value text-gradient">8+</div><div class="stat-label">Tecnologías</div></div>
+            <div><div class="stat-value text-gradient">1+</div><div class="stat-label">Años exp.</div></div>
+            <div><div class="stat-value text-gradient">100%</div><div class="stat-label">Pasión</div></div>
+          </div>
+
+          <!-- Tech Marquee -->
+          <div class="tech-marquee">
+            <div class="tech-marquee-label">Tecnologías que domino</div>
+            <div class="tech-icons">
+              <div class="tech-icon">⚡ JavaScript</div>
+              <div class="tech-icon">⚛️ React</div>
+              <div class="tech-icon">🎨 CSS3</div>
+              <div class="tech-icon">📄 HTML5</div>
+              <div class="tech-icon">🔷 TypeScript</div>
+              <div class="tech-icon">🔧 C++</div>
+              <div class="tech-icon">☕ Java</div>
+              <div class="tech-icon">🌙 Lua</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SOBRE MÍ ====== -->
+    <div class="page" id="page-sobre-mi">
+      <div class="page-inner">
+        <div class="section-tag">// Sobre mí</div>
+        <h1 class="section-title">Joven desarrollador con <span class="text-gradient">pasión por el código</span></h1>
+        <div class="section-meta">
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> México</span>
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> 16 años</span>
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Preparatoria Técnica</span>
+        </div>
+        <div class="bio-card glass">
+          <p>Soy <span class="name-hl">Francisco Javier López Amaro</span>, un desarrollador de 16 años de México. Actualmente curso la Preparatoria Técnica donde he desarrollado habilidades sólidas en múltiples lenguajes de programación. Me apasiona crear soluciones digitales que sean funcionales, atractivas y de alto rendimiento. Busco oportunidades para crecer profesionalmente y aportar valor con mis conocimientos técnicos.</p>
+        </div>
+        <div class="facts-card glass">
+          <div class="facts-title"><span>🧑‍💻</span> Sobre Mí</div>
+          <div class="fact-item" style="animation-delay:0s"><span class="emoji">💻</span><span>Actualmente trabajando en proyectos de programación y mejorando mis habilidades</span></div>
+          <div class="fact-item" style="animation-delay:0.05s"><span class="emoji">🏗️</span><span>Busco colaborar en proyectos interesantes y aprender de otros desarrolladores</span></div>
+          <div class="fact-item" style="animation-delay:0.1s"><span class="emoji">💗</span><span>Me interesa mejorar mis conocimientos y mejores prácticas de programación</span></div>
+          <div class="fact-item" style="animation-delay:0.15s"><span class="emoji">🌱</span><span>Aprendiendo nuevas tecnologías y explorando el mundo del desarrollo</span></div>
+          <div class="fact-item" style="animation-delay:0.2s"><span class="emoji">💬</span><span>Pregúntame sobre programación, juegos o tecnología</span></div>
+          <div class="fact-item" style="animation-delay:0.25s"><span class="emoji">⚡</span><span>Fun fact: Empecé a programar desde joven y me encanta construir cosas en internet</span></div>
+        </div>
+        <div class="highlights-grid">
+          <div class="highlight-card glass"><div class="highlight-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Desarrollador Web</h3><p>Experiencia construyendo sitios web modernos con las últimas tecnologías</p></div>
+          <div class="highlight-card glass"><div class="highlight-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3>Preparatoria Técnica</h3><p>Formación técnica especializada en desarrollo de software</p></div>
+          <div class="highlight-card glass"><div class="highlight-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></div><h3>Aprendizaje Rápido</h3><p>Capacidad de adaptación y aprendizaje continuo de nuevas herramientas</p></div>
+        </div>
+
+        <!-- Interests -->
+        <div class="facts-card glass" style="margin-top:1rem">
+          <div class="facts-title"><span>🎯</span> Intereses</div>
+          <div class="interests-grid">
+            <div class="interest-item glass"><span class="emoji">🎮</span> Videojuegos</div>
+            <div class="interest-item glass"><span class="emoji">🤖</span> Inteligencia Artificial</div>
+            <div class="interest-item glass"><span class="emoji">🎵</span> Música</div>
+            <div class="interest-item glass"><span class="emoji">📱</span> Apps Móviles</div>
+            <div class="interest-item glass"><span class="emoji">🌐</span> Open Source</div>
+            <div class="interest-item glass"><span class="emoji">🎨</span> Diseño UI/UX</div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <div class="footer-links"><a href="javascript:navigate('proyectos')">Proyectos</a><a href="javascript:navigate('contacto')">Contacto</a><a href="https://github.com/Franlopezam" target="_blank">GitHub</a></div>
+          <p>Hecho con <span class="footer-heart">♥</span> por Francisco J. López Amaro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== EXPERIENCIA ====== -->
+    <div class="page" id="page-experiencia">
+      <div class="page-inner">
+        <div class="section-tag">// Experiencia</div>
+        <h1 class="section-title">Mi <span class="text-gradient">trayectoria</span></h1>
+        <p class="section-subtitle" style="margin-bottom:2rem">Cada proyecto y experiencia me ha ayudado a crecer como desarrollador.</p>
+
+        <div class="exp-card glass">
+          <div class="exp-header">
+            <div><div class="exp-role">Desarrollador Web Freelance</div><div class="exp-company">Proyectos Independientes</div></div>
+            <div class="exp-date">2024 - Presente</div>
+          </div>
+          <div class="exp-desc">Desarrollo de sitios web y aplicaciones para clientes locales y proyectos personales, aplicando las mejores prácticas de la industria.</div>
+          <ul class="exp-achievements">
+            <li>Desarrollo de landing pages responsive y modernas</li>
+            <li>Implementación de dashboards interactivos con React</li>
+            <li>Optimización de rendimiento web y SEO</li>
+            <li>Gestión de proyectos de principio a fin</li>
+          </ul>
+          <div class="tags"><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">TypeScript</span><span class="tag">Vite</span></div>
+        </div>
+
+        <div class="exp-card glass">
+          <div class="exp-header">
+            <div><div class="exp-role">Estudiante de Desarrollo</div><div class="exp-company">Preparatoria Técnica</div></div>
+            <div class="exp-date">2023 - Presente</div>
+          </div>
+          <div class="exp-desc">Formación académica técnica en programación con énfasis en desarrollo de software y algoritmos.</div>
+          <ul class="exp-achievements">
+            <li>Proyectos de programación en C++ y Java</li>
+            <li>Desarrollo de algoritmos y estructuras de datos</li>
+            <li>Trabajo en equipo en proyectos escolares</li>
+            <li>Participación en actividades de tecnología</li>
+          </ul>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Algoritmos</span></div>
+        </div>
+
+        <div class="exp-card glass">
+          <div class="exp-header">
+            <div><div class="exp-role">Aprendizaje Autodidacta</div><div class="exp-company">Cursos Online & Documentación</div></div>
+            <div class="exp-date">2022 - Presente</div>
+          </div>
+          <div class="exp-desc">Aprendizaje continuo a través de plataformas online, documentación oficial y proyectos prácticos.</div>
+          <ul class="exp-achievements">
+            <li>Completé múltiples cursos de desarrollo web</li>
+            <li>Contribuciones en GitHub y proyectos open source</li>
+            <li>Práctica diaria de programación</li>
+            <li>Estudio de patrones de diseño y arquitectura</li>
+          </ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Git</span><span class="tag">React</span></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="skills-card glass" style="margin-top:1.5rem">
+          <div class="facts-title"><span>📊</span> En Números</div>
+          <div class="stats" style="max-width:100%;gap:1.5rem">
+            <div style="text-align:center"><div class="stat-value text-gradient">500+</div><div class="stat-label">Commits en GitHub</div></div>
+            <div style="text-align:center"><div class="stat-value text-gradient">10+</div><div class="stat-label">Repos creados</div></div>
+            <div style="text-align:center"><div class="stat-value text-gradient">3+</div><div class="stat-label">Clientes satisfechos</div></div>
+            <div style="text-align:center"><div class="stat-value text-gradient">∞</div><div class="stat-label">Ganas de aprender</div></div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <div class="footer-links"><a href="javascript:navigate('habilidades')">Habilidades</a><a href="javascript:navigate('servicios')">Servicios</a><a href="javascript:navigate('contacto')">Contacto</a></div>
+          <p>Hecho con <span class="footer-heart">♥</span> por Francisco J. López Amaro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== HABILIDADES ====== -->
+    <div class="page" id="page-habilidades">
+      <div class="page-inner">
+        <div class="section-tag">// Habilidades</div>
+        <h1 class="section-title">Mi <span class="text-gradient">stack tecnológico</span></h1>
+        <div class="skills-card glass">
+          <div class="facts-title"><span>🚀</span> Lenguajes & Frameworks</div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">JavaScript</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-yellow" style="--level:85%;--delay:0.1s"></div></div></div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">HTML5</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-orange" style="--level:90%;--delay:0.15s"></div></div></div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">CSS3 / Tailwind</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-cyan" style="--level:85%;--delay:0.2s"></div></div></div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">TypeScript</span><span class="skill-bar-pct">70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-blue" style="--level:70%;--delay:0.25s"></div></div></div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">Java</span><span class="skill-bar-pct">65%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-red" style="--level:65%;--delay:0.3s"></div></div></div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">C++</span><span class="skill-bar-pct">60%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-indigo" style="--level:60%;--delay:0.35s"></div></div></div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">Lua</span><span class="skill-bar-pct">55%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-purple" style="--level:55%;--delay:0.4s"></div></div></div>
+          <div class="skill-bar-container"><div class="skill-bar-header"><span class="skill-bar-name">React</span><span class="skill-bar-pct">75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill bar-react" style="--level:75%;--delay:0.45s"></div></div></div>
+        </div>
+        <div class="skills-bottom">
+          <div class="skills-card glass">
+            <div class="facts-title"><span>🛠️</span> Herramientas</div>
+            <div class="tools-grid">
+              <div class="tool-item"><span>🔧</span>VS Code</div>
+              <div class="tool-item"><span>🐙</span>Git & GitHub</div>
+              <div class="tool-item"><span>💻</span>Terminal</div>
+              <div class="tool-item"><span>🔍</span>Chrome DevTools</div>
+              <div class="tool-item"><span>📦</span>npm</div>
+              <div class="tool-item"><span>⚡</span>Vite</div>
+              <div class="tool-item"><span>🎨</span>Figma</div>
+              <div class="tool-item"><span>🟢</span>Node.js</div>
+            </div>
+          </div>
+          <div class="skills-card glass">
+            <div class="facts-title"><span>📚</span> Aprendiendo</div>
+            <div class="learning-item"><span class="learning-name">Python</span><span class="learning-status">Aprendiendo</span></div>
+            <div class="learning-item"><span class="learning-name">Next.js</span><span class="learning-status">Explorando</span></div>
+            <div class="learning-item"><span class="learning-name">Docker</span><span class="learning-status">Próximamente</span></div>
+            <div class="learning-item"><span class="learning-name">Bases de Datos</span><span class="learning-status">Aprendiendo</span></div>
+          </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="skills-card glass">
+          <div class="facts-title"><span>💡</span> Soft Skills</div>
+          <div class="soft-skills-grid">
+            <div class="soft-skill glass"><span class="emoji">🧠</span><div class="ss-info"><h4>Resolución de Problemas</h4><p>Análisis lógico y creativo</p></div></div>
+            <div class="soft-skill glass"><span class="emoji">🤝</span><div class="ss-info"><h4>Trabajo en Equipo</h4><p>Colaboración efectiva</p></div></div>
+            <div class="soft-skill glass"><span class="emoji">📖</span><div class="ss-info"><h4>Autodidacta</h4><p>Aprendizaje constante</p></div></div>
+            <div class="soft-skill glass"><span class="emoji">⏰</span><div class="ss-info"><h4>Gestión del Tiempo</h4><p>Entregas puntuales</p></div></div>
+            <div class="soft-skill glass"><span class="emoji">💬</span><div class="ss-info"><h4>Comunicación</h4><p>Clara y directa</p></div></div>
+            <div class="soft-skill glass"><span class="emoji">🎯</span><div class="ss-info"><h4>Atención al Detalle</h4><p>Pixel perfect</p></div></div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <div class="footer-links"><a href="javascript:navigate('proyectos')">Proyectos</a><a href="javascript:navigate('experiencia')">Experiencia</a><a href="javascript:navigate('contacto')">Contacto</a></div>
+          <p>Hecho con <span class="footer-heart">♥</span> por Francisco J. López Amaro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SERVICIOS ====== -->
+    <div class="page" id="page-servicios">
+      <div class="page-inner">
+        <div class="section-tag">// Servicios</div>
+        <h1 class="section-title">Lo que puedo <span class="text-gradient">hacer por ti</span></h1>
+        <p class="section-subtitle" style="margin-bottom:2rem">Ofrezco soluciones digitales completas adaptadas a tus necesidades.</p>
+
+        <div class="services-grid">
+          <div class="service-card glass">
+            <div class="service-number">01</div>
+            <div class="service-icon emerald"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <h3>Desarrollo Web</h3>
+            <p>Sitios web modernos, rápidos y completamente responsive.</p>
+            <ul class="service-features">
+              <li>Landing pages profesionales</li>
+              <li>Sitios multi-página</li>
+              <li>Optimización SEO</li>
+              <li>Diseño responsive</li>
+            </ul>
+          </div>
+          <div class="service-card glass">
+            <div class="service-number">02</div>
+            <div class="service-icon blue"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+            <h3>Aplicaciones React</h3>
+            <p>SPAs interactivas con la librería más popular del mercado.</p>
+            <ul class="service-features">
+              <li>Componentes reutilizables</li>
+              <li>Estado global</li>
+              <li>APIs REST</li>
+              <li>Animaciones fluidas</li>
+            </ul>
+          </div>
+          <div class="service-card glass">
+            <div class="service-number">03</div>
+            <div class="service-icon purple"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="m17 20.66-1-1.73"/><path d="M11 10.27 7 3.34"/><path d="m20.66 17-1.73-1"/><path d="m3.34 7 1.73 1"/><path d="M14 12h8"/><path d="M2 12h2"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m17 3.34-1 1.73"/><path d="m11 13.73-4 6.93"/></svg></div>
+            <h3>Diseño UI/UX</h3>
+            <p>Interfaces atractivas centradas en la experiencia del usuario.</p>
+            <ul class="service-features">
+              <li>Diseño moderno</li>
+              <li>Prototipado en Figma</li>
+              <li>Dark/Light mode</li>
+              <li>Accesibilidad web</li>
+            </ul>
+          </div>
+          <div class="service-card glass">
+            <div class="service-number">04</div>
+            <div class="service-icon amber"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg></div>
+            <h3>Consultoría Tech</h3>
+            <p>Asesoría para elegir las mejores herramientas para tu proyecto.</p>
+            <ul class="service-features">
+              <li>Selección de tecnologías</li>
+              <li>Arquitectura de proyecto</li>
+              <li>Code review</li>
+              <li>Mejores prácticas</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Process -->
+        <div class="skills-card glass" style="margin-top:2rem">
+          <div class="facts-title"><span>🔄</span> Mi Proceso de Trabajo</div>
+          <div class="highlights-grid" style="margin-bottom:0">
+            <div style="text-align:center;padding:1rem">
+              <div style="font-size:2rem;margin-bottom:0.5rem">1️⃣</div>
+              <h4 style="font-size:0.85rem;margin-bottom:0.25rem">Descubrimiento</h4>
+              <p style="font-size:0.7rem;color:var(--fg-muted)">Entender el proyecto, objetivos y requisitos</p>
+            </div>
+            <div style="text-align:center;padding:1rem">
+              <div style="font-size:2rem;margin-bottom:0.5rem">2️⃣</div>
+              <h4 style="font-size:0.85rem;margin-bottom:0.25rem">Diseño</h4>
+              <p style="font-size:0.7rem;color:var(--fg-muted)">Crear wireframes y prototipos visuales</p>
+            </div>
+            <div style="text-align:center;padding:1rem">
+              <div style="font-size:2rem;margin-bottom:0.5rem">3️⃣</div>
+              <h4 style="font-size:0.85rem;margin-bottom:0.25rem">Desarrollo</h4>
+              <p style="font-size:0.7rem;color:var(--fg-muted)">Código limpio, responsive y optimizado</p>
+            </div>
+            <div style="text-align:center;padding:1rem">
+              <div style="font-size:2rem;margin-bottom:0.5rem">4️⃣</div>
+              <h4 style="font-size:0.85rem;margin-bottom:0.25rem">Entrega</h4>
+              <p style="font-size:0.7rem;color:var(--fg-muted)">Testing, deploy y soporte post-lanzamiento</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:2rem">
+          <button class="btn-primary" onclick="navigate('contacto')">Solicitar Cotización <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+
+        <div class="page-footer">
+          <div class="footer-links"><a href="javascript:navigate('proyectos')">Proyectos</a><a href="javascript:navigate('habilidades')">Habilidades</a><a href="javascript:navigate('contacto')">Contacto</a></div>
+          <p>Hecho con <span class="footer-heart">♥</span> por Francisco J. López Amaro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PROYECTOS ====== -->
+    <div class="page" id="page-proyectos">
+      <div class="page-inner" style="max-width:1050px">
+        <div class="section-tag">// Proyectos</div>
+        <h1 class="section-title">Trabajo <span class="text-gradient">destacado</span></h1>
+        <p class="section-subtitle" style="margin-bottom:2rem">Una selección de proyectos que demuestran mis habilidades en desarrollo web y programación.</p>
+        <div class="featured-grid">
+          <div class="project-card glass">
+            <div class="project-header grad-emerald dot-pattern"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <div class="project-body"><h3>E-Commerce Landing</h3><p>Landing page moderna para tienda en línea con diseño responsive, catálogo de productos dinámico y carrito de compras interactivo.</p><div class="tags"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">TypeScript</span></div><div class="project-links"><a href="https://github.com/Franlopezam" target="_blank" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> Código</a><a href="#" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg> Demo</a></div></div>
+          </div>
+          <div class="project-card glass">
+            <div class="project-header grad-blue dot-pattern"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+            <div class="project-body"><h3>Dashboard Analytics</h3><p>Panel de control interactivo con gráficas dinámicas, filtros avanzados y visualización de datos en tiempo real.</p><div class="tags"><span class="tag">React</span><span class="tag">Recharts</span><span class="tag">API REST</span></div><div class="project-links"><a href="https://github.com/Franlopezam" target="_blank" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> Código</a><a href="#" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg> Demo</a></div></div>
+          </div>
+        </div>
+        <div class="other-grid">
+          <div class="project-sm glass"><svg class="icon-top" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><h3>Portafolio Personal</h3><p>Este mismo sitio web - diseñado y desarrollado desde cero con animaciones fluidas y diseño profesional.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+          <div class="project-sm glass"><svg class="icon-top" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><h3>Mini Juegos Web</h3><p>Colección de juegos interactivos creados con JavaScript vanilla y Canvas API.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">HTML5</span></div></div>
+          <div class="project-sm glass"><svg class="icon-top" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><h3>Proyectos en C++</h3><p>Algoritmos y estructuras de datos implementados en C++ como parte de mi formación técnica.</p><div class="tags"><span class="tag">C++</span><span class="tag">Algoritmos</span><span class="tag">CLI</span></div></div>
+        </div>
+        <div class="github-cta"><a href="https://github.com/Franlopezam" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> Ver más en GitHub</a></div>
+        <div class="page-footer">
+          <div class="footer-links"><a href="javascript:navigate('servicios')">Servicios</a><a href="javascript:navigate('habilidades')">Habilidades</a><a href="javascript:navigate('contacto')">Contacto</a></div>
+          <p>Hecho con <span class="footer-heart">♥</span> por Francisco J. López Amaro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== EDUCACIÓN ====== -->
+    <div class="page" id="page-educacion">
+      <div class="page-inner">
+        <div class="section-tag">// Educación</div>
+        <h1 class="section-title">Mi <span class="text-gradient">formación</span></h1>
+        <p class="section-subtitle" style="margin-bottom:2rem">Una combinación de educación formal y aprendizaje autodidacta.</p>
+
+        <div class="skills-card glass">
+          <div class="facts-title"><span>🎓</span> Timeline Educativo</div>
+          <div class="timeline">
+            <div class="timeline-item current" style="animation-delay:0s">
+              <div class="timeline-date">2023 - Presente</div>
+              <div class="timeline-title">Preparatoria Técnica en Desarrollo de Software</div>
+              <div class="timeline-desc">Formación integral en programación, algoritmos, estructuras de datos y desarrollo de aplicaciones. Participación activa en proyectos técnicos.</div>
+              <div class="timeline-tags"><span class="timeline-tag">C++</span><span class="timeline-tag">Java</span><span class="timeline-tag">Algoritmos</span><span class="timeline-tag">Bases de Datos</span></div>
+            </div>
+            <div class="timeline-item" style="animation-delay:0.1s">
+              <div class="timeline-date">2023 - Presente</div>
+              <div class="timeline-title">Desarrollo Web Autodidacta</div>
+              <div class="timeline-desc">Aprendizaje continuo de tecnologías web modernas a través de cursos online, documentación oficial, YouTube y práctica constante.</div>
+              <div class="timeline-tags"><span class="timeline-tag">JavaScript</span><span class="timeline-tag">React</span><span class="timeline-tag">Tailwind</span><span class="timeline-tag">TypeScript</span></div>
+            </div>
+            <div class="timeline-item accent" style="animation-delay:0.2s">
+              <div class="timeline-date" style="color:var(--accent)">2022</div>
+              <div class="timeline-title">Primeros Pasos en Programación</div>
+              <div class="timeline-desc">Inicio del viaje en programación con HTML, CSS y JavaScript básico. Creación de los primeros proyectos web.</div>
+              <div class="timeline-tags"><span class="timeline-tag">HTML</span><span class="timeline-tag">CSS</span><span class="timeline-tag">JavaScript</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="skills-card glass">
+          <div class="facts-title"><span>🏆</span> Logros & Certificaciones</div>
+          <div class="highlights-grid" style="margin-bottom:0">
+            <div class="highlight-card glass"><div class="highlight-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h3>Desarrollo Web</h3><p>Cursos completados en plataformas como freeCodeCamp y YouTube</p></div>
+            <div class="highlight-card glass"><div class="highlight-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><h3>Proyectos Destacados</h3><p>5+ proyectos completos publicados en GitHub</p></div>
+            <div class="highlight-card glass"><div class="highlight-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></div><h3>Aprendizaje Continuo</h3><p>Actualización constante con las últimas tecnologías del mercado</p></div>
+          </div>
+        </div>
+
+        <!-- Resources -->
+        <div class="skills-card glass">
+          <div class="facts-title"><span>📖</span> Recursos de Aprendizaje</div>
+          <div class="tools-grid">
+            <div class="tool-item"><span>🎥</span>YouTube</div>
+            <div class="tool-item"><span>📚</span>MDN Web Docs</div>
+            <div class="tool-item"><span>🏕️</span>freeCodeCamp</div>
+            <div class="tool-item"><span>📝</span>Stack Overflow</div>
+            <div class="tool-item"><span>🐙</span>GitHub Repos</div>
+            <div class="tool-item"><span>📖</span>Dev.to</div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <div class="footer-links"><a href="javascript:navigate('experiencia')">Experiencia</a><a href="javascript:navigate('habilidades')">Habilidades</a><a href="javascript:navigate('contacto')">Contacto</a></div>
+          <p>Hecho con <span class="footer-heart">♥</span> por Francisco J. López Amaro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== CONTACTO ====== -->
+    <div class="page" id="page-contacto">
+      <div class="page-inner" style="max-width:700px">
+        <div class="section-tag">// Contacto</div>
+        <h1 class="section-title">¿Trabajamos <span class="text-gradient">juntos</span>?</h1>
+        <p class="section-subtitle" style="margin-bottom:2rem">Estoy disponible para proyectos freelance, pasantías o colaboraciones.</p>
+        <div class="social-grid">
+          <a href="https://github.com/Franlopezam" target="_blank" class="social-card glass"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a>
+          <a href="https://facebook.com" target="_blank" class="social-card glass"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span>Facebook</span></a>
+          <a href="https://instagram.com" target="_blank" class="social-card glass"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span>Instagram</span></a>
+          <a href="mailto:pacoro1238@gmail.com" class="social-card glass"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></a>
+        </div>
+        <form class="contact-form glass" id="contact-form" onsubmit="handleContact(event)">
+          <div class="form-row">
+            <div><label class="form-label">Nombre</label><input class="form-input" type="text" placeholder="Tu nombre" required id="contact-name" /></div>
+            <div><label class="form-label">Email</label><input class="form-input" type="email" placeholder="tu@email.com" required id="contact-email" /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Asunto</label><input class="form-input" type="text" placeholder="¿Sobre qué quieres hablar?" id="contact-subject" /></div>
+          <div class="form-group"><label class="form-label">Mensaje</label><textarea class="form-textarea" rows="5" placeholder="Cuéntame sobre tu proyecto..." required id="contact-message"></textarea></div>
+          <button type="submit" class="form-submit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Enviar Mensaje</button>
+        </form>
+        <div class="contact-info">
+          <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> pacoro1238@gmail.com</span>
+          <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> México</span>
+        </div>
+
+        <!-- FAQ -->
+        <div class="skills-card glass" style="margin-top:2rem;padding:1.5rem">
+          <div class="facts-title"><span>❓</span> Preguntas Frecuentes</div>
+          <div class="faq-item glass" onclick="toggleFaq(this)">
+            <button class="faq-question">¿Cuánto tiempo toma un proyecto? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Depende de la complejidad. Una landing page puede estar lista en 3-5 días, mientras que un proyecto más complejo puede tomar 2-4 semanas.</div></div>
+          </div>
+          <div class="faq-item glass" onclick="toggleFaq(this)">
+            <button class="faq-question">¿Trabajas con clientes internacionales? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">¡Sí! Puedo trabajar de forma remota con clientes de cualquier parte del mundo. La comunicación puede ser en español o inglés.</div></div>
+          </div>
+          <div class="faq-item glass" onclick="toggleFaq(this)">
+            <button class="faq-question">¿Qué tipo de proyectos aceptas? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Landing pages, portafolios, dashboards, aplicaciones web con React, sitios informativos y más. ¡Contáctame para discutir tu idea!</div></div>
+          </div>
+          <div class="faq-item glass" onclick="toggleFaq(this)">
+            <button class="faq-question">¿Ofreces mantenimiento después de entregar? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Sí, ofrezco soporte post-lanzamiento para asegurarme de que todo funcione perfectamente. Podemos acordar un plan de mantenimiento.</div></div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <div class="footer-links"><a href="javascript:navigate('inicio')">Inicio</a><a href="javascript:navigate('proyectos')">Proyectos</a><a href="https://github.com/Franlopezam" target="_blank">GitHub</a></div>
+          <p>Hecho con <span class="footer-heart">♥</span> por Francisco J. López Amaro</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 'inicio';
+
+    function navigate(page) {
+      if (page === currentPage) return;
+      const cur = document.getElementById('page-' + currentPage);
+      if (cur) cur.classList.remove('active');
+      const next = document.getElementById('page-' + page);
+      if (next) { void next.offsetWidth; next.classList.add('active'); }
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.page === page));
+      currentPage = page;
+      if (page === 'habilidades') {
+        document.querySelectorAll('.skill-bar-fill').forEach(b => { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; });
+      }
+      closeMobile();
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMobile() {
+      const s = document.getElementById('sidebar');
+      const o = document.getElementById('mobile-overlay');
+      const m = document.getElementById('icon-menu');
+      const c = document.getElementById('icon-close');
+      if (s.classList.contains('open')) { closeMobile(); }
+      else { s.classList.add('open'); o.classList.add('open'); m.style.display = 'none'; c.style.display = 'block'; }
+    }
+
+    function closeMobile() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('mobile-overlay').classList.remove('open');
+      document.getElementById('icon-menu').style.display = 'block';
+      document.getElementById('icon-close').style.display = 'none';
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      const n = document.getElementById('contact-name').value;
+      const em = document.getElementById('contact-email').value;
+      const subj = document.getElementById('contact-subject').value || 'Contacto desde Portafolio';
+      const msg = document.getElementById('contact-message').value;
+      window.open('mailto:pacoro1238@gmail.com?subject=' + subj + ' - ' + n + '&body=' + encodeURIComponent(msg) + '%0A%0ADe: ' + n + ' (' + em + ')');
+    }
+
+    function toggleFaq(el) {
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(f => {
+        f.classList.remove('open');
+        f.querySelector('.faq-answer').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        el.classList.add('open');
+        const answer = el.querySelector('.faq-answer');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+  </script>
+</body>
+</html>
